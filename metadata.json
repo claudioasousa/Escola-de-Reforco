@@ -1,0 +1,8 @@
+{
+  "name": "EduBoost - Sistema de Gestão Escolar",
+  "description": "Uma plataforma moderna e intuitiva para gerenciamento de escolas de reforço, abrangendo perfis administrativos, pedagógicos e financeiros.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
