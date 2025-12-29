@@ -1,28 +1,30 @@
 
-import React, { useEffect, useState } from 'react';
-import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import Dashboard from './pages/Dashboard';
 import Students from './pages/Students';
 import Finance from './pages/Finance';
 import Login from './pages/Login';
 import { User, UserRole } from './types';
+// Fix: Added missing import for Icons
+import { Icons } from './constants';
 
-// Define the interface for PrivateRoute props to explicitly include children
+// Define a interface para as props do PrivateRoute
 interface PrivateRouteProps {
   children: React.ReactNode;
   allowedRoles?: UserRole[];
 }
 
-// Simple PrivateRoute component using React.FC to ensure children are correctly handled
+// Componente PrivateRoute para proteção de rotas
 const PrivateRoute: React.FC<PrivateRouteProps> = ({ children, allowedRoles }) => {
   const userStr = localStorage.getItem('user');
-  if (!userStr) return <Navigate to="/login" />;
+  if (!userStr) return <Navigate to="/login" replace />;
   
   const user: User = JSON.parse(userStr);
   
   if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return <Navigate to="/" />;
+    return <Navigate to="/" replace />;
   }
 
   return <Layout userRole={user.role} userName={user.name}>{children}</Layout>;
@@ -30,14 +32,16 @@ const PrivateRoute: React.FC<PrivateRouteProps> = ({ children, allowedRoles }) =
 
 const ClassesPlaceholder = () => (
   <div className="text-center py-20 bg-white rounded-2xl border border-dashed border-slate-300">
-    <h2 className="text-xl font-bold text-slate-700">Agenda de Aulas</h2>
+    <Icons.Calendar />
+    <h2 className="text-xl font-bold text-slate-700 mt-4">Agenda de Aulas</h2>
     <p className="text-slate-500">Módulo em desenvolvimento para gerenciar calendários.</p>
   </div>
 );
 
 const ReportsPlaceholder = () => (
   <div className="text-center py-20 bg-white rounded-2xl border border-dashed border-slate-300">
-    <h2 className="text-xl font-bold text-slate-700">Relatórios Gerenciais</h2>
+    <Icons.FileText />
+    <h2 className="text-xl font-bold text-slate-700 mt-4">Relatórios Gerenciais</h2>
     <p className="text-slate-500">Exportação de dados e BI da escola.</p>
   </div>
 );
@@ -78,7 +82,7 @@ const App: React.FC = () => {
           </PrivateRoute>
         } />
 
-        <Route path="*" element={<Navigate to="/" />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
   );
